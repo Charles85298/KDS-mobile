@@ -19,9 +19,49 @@ const grid=document.querySelector('#service-grid'),menu=document.querySelector('
 for(const cat of categories){
  const card=document.createElement('button');card.type='button';card.className='service-card';card.setAttribute('aria-label','View '+cat.full+' services');card.innerHTML='<img src="assets/'+cat.id+'.png" alt=""><h3>'+cat.title+'</h3><p>'+cat.summary+'</p>';card.addEventListener('click',()=>renderDetails(cat));grid.append(card);
  const item=document.createElement('button');item.type='button';item.textContent=cat.full;item.addEventListener('click',()=>{closeMenu();closeMobile();renderDetails(cat);});menu.append(item);
- const group=document.createElement('optgroup');group.label=cat.full;for(const repair of cat.items){const op=document.createElement('option');op.value=repair;op.textContent=repair;group.append(op)}select.append(group);
 }
-const other=document.createElement('option');other.value='Other / not sure';other.textContent='Other / not sure';select.append(other);
+const repairOptions=Object.freeze([
+ 'Air conditioner',
+ 'Brake pads and rotors',
+ 'Alternator replacement',
+ 'Starter replacement',
+ 'Spark plug replacement',
+ 'Check engine light diagnostics',
+ 'Battery replacement',
+ 'Serpentine belt replacement',
+ 'Pre-purchase vehicle inspection',
+ 'Oil and filter change',
+ 'Ignition coil replacement',
+ 'Other or Unknown Issue'
+]);
+for(const repair of repairOptions){
+ const option=document.createElement('option');option.value=repair;option.textContent=repair;select.append(option);
+}
+// Keep the email selections literal; translate changed labels for the existing D1 API.
+const legacyRepairLabels={'Air conditioner':'AC system diagnostics','Brake pads and rotors':'Brake pad and rotor replacement','Other or Unknown Issue':'Other / not sure'};
+function matchingRepairOption(repair,categoryId){
+ if(repairOptions.includes(repair))return repair;
+ if(categoryId==='ac')return 'Air conditioner';
+ if(repair==='Brake pad replacement'||repair==='Brake pad and rotor replacement')return 'Brake pads and rotors';
+ if(repair==='Emergency battery replacement')return 'Battery replacement';
+ return 'Other or Unknown Issue';
+}
+let autoRepairNote='';
+function preselectRepair(repair,categoryId){
+ const notes=document.querySelector('#booking-form textarea[name="notes"]');
+ if(autoRepairNote&&notes.value.startsWith(autoRepairNote+'\n'))notes.value=notes.value.slice(autoRepairNote.length+1);
+ else if(autoRepairNote&&notes.value===autoRepairNote)notes.value='';
+ autoRepairNote='';
+ const choice=matchingRepairOption(repair,categoryId);
+ select.value=choice;
+ if(choice!==repair){
+  const note='Specific repair: '+repair;
+  if(note.length+(notes.value?1+notes.value.length:0)<=notes.maxLength){
+   autoRepairNote=note;
+   notes.value=note+(notes.value?'\n'+notes.value:'');
+  }
+ }
+}
 const allMenu=document.createElement('button');allMenu.textContent='All services';allMenu.addEventListener('click',()=>{closeMenu();closeMobile();renderDetails(null)});menu.append(allMenu);
 const details=document.getElementById('service-dialog'),booking=document.getElementById('booking-dialog'),contact=document.getElementById('contact-dialog'),area=document.getElementById('area-dialog');
 let activeTrigger=null;
@@ -41,12 +81,12 @@ function renderDetails(cat){
 }
 const form=document.getElementById('booking-form'),result=document.getElementById('request-result'),status=document.getElementById('booking-status');
 const contactForm=document.getElementById('contact-form'),contactResult=document.getElementById('contact-result'),contactStatus=document.getElementById('contact-status');
-function openBooking(repair){if(repair)select.value=repair;form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);if(cfg.serviceRequestMode==='d1')initTurnstile();}
+function openBooking(repair,categoryId){if(repair)preselectRepair(repair,categoryId);form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);if(cfg.serviceRequestMode==='d1')initTurnstile();}
 function openContact(){contactForm.hidden=false;contactResult.hidden=true;contactStatus.hidden=true;contact.scrollTop=0;openDialog(contact);}
 document.addEventListener('click',e=>{
  const close=e.target.closest('[data-close]');if(close){closeDialog(close.closest('dialog'));return}
- const rep=e.target.closest('[data-repair]');if(rep){const [id,index]=rep.dataset.repair.split(':');const cat=categories.find(c=>c.id===id);openBooking(cat.items[Number(index)]);return}
- const cat=e.target.closest('[data-book-category]');if(cat){openBooking(categories.find(c=>c.id===cat.dataset.bookCategory).items[0]);return}
+ const rep=e.target.closest('[data-repair]');if(rep){const [id,index]=rep.dataset.repair.split(':');const cat=categories.find(c=>c.id===id);openBooking(cat.items[Number(index)],cat.id);return}
+ const cat=e.target.closest('[data-book-category]');if(cat){openBooking();return}
  const opener=e.target.closest('[data-open]');if(opener){closeMenu();closeMobile();if(opener.dataset.open==='book')openBooking();if(opener.dataset.open==='contact')openContact();if(opener.dataset.open==='area')openDialog(area);if(opener.dataset.open==='privacy')openDialog(document.getElementById('privacy-dialog'))}
 });
 for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeDialog(dialog)}});dialog.addEventListener('cancel',e=>{e.preventDefault();closeDialog(dialog)})}
@@ -98,7 +138,7 @@ async function sendFormspree(source,subject,type){
 function bookingSuccess(reference){
  document.getElementById('request-reference-box').hidden=!reference;
  document.getElementById('request-reference').textContent=reference||'';
- form.reset();form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;
+ form.reset();autoRepairNote='';form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;
  result.querySelector('button').focus();
 }
 form.addEventListener('submit',async e=>{
@@ -117,7 +157,7 @@ form.addEventListener('submit',async e=>{
  try{
   if(d1){
    if(!requestId)requestId=newId();
-   const res=await fetch(api('/api/requests'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,request_id:requestId,turnstile_token:token})});
+   const res=await fetch(api('/api/requests'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,service:legacyRepairLabels[f.service]||f.service,request_id:requestId,turnstile_token:token})});
    const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Unable to submit the request. Please try again.');
    if(!data.reference)throw new Error('The server did not confirm your request. Please try again.');
    bookingSuccess(data.reference);
