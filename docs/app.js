@@ -80,21 +80,16 @@ function renderDetails(cat){
  drawIcons(content);content.scrollTop=0;details.scrollTop=0;openDialog(details)
 }
 const form=document.getElementById('booking-form'),result=document.getElementById('request-result'),status=document.getElementById('booking-status');
-const contactForm=document.getElementById('contact-form'),contactResult=document.getElementById('contact-result'),contactStatus=document.getElementById('contact-status');
 function openBooking(repair,categoryId){if(repair)preselectRepair(repair,categoryId);form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);if(cfg.serviceRequestMode==='d1')initTurnstile();}
 function openContact(){
  window.location.hash='contact';
  contact.focus({preventScroll:true});
  contact.scrollIntoView({block:'start'});
 }
-document.getElementById('send-another-message').addEventListener('click',()=>{
- contactResult.hidden=true;contactForm.hidden=false;contactStatus.hidden=true;
- contactForm.querySelector('input[name="name"]').focus();
-});
 const floatingContact=document.getElementById('floating-contact');
 if('IntersectionObserver' in window){
  const contactObserver=new IntersectionObserver(entries=>{
-  // Do not cover form controls when the contact section is in view.
+  // Hide the shortcut while the contact card itself is visible.
   floatingContact.hidden=entries[0].isIntersecting;
  },{threshold:0});
  contactObserver.observe(contact);
@@ -183,16 +178,6 @@ form.addEventListener('submit',async e=>{
   }
  }catch(err){showStatus(err.message||'Unable to submit the request. Your details have been retained.')}
  finally{submit.disabled=false;submit.innerHTML='<span data-icon="calendar"></span> Submit Service Request';drawIcons(submit);if(d1&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget)}
-});
-contactForm.addEventListener('submit',async e=>{
- e.preventDefault();if(!contactForm.reportValidity())return;
- const submit=document.getElementById('submit-contact');if(submit.disabled)return;
- submit.disabled=true;submit.textContent='Sending…';contactStatus.hidden=true;
- try{
-  await sendFormspree(contactForm,'KDS Mobile 23 — New Contact Message','Contact message');
-  contactForm.reset();contactForm.hidden=true;contactResult.hidden=false;contactResult.querySelector('button').focus();
- }catch(err){contactStatus.hidden=false;contactStatus.dataset.kind='error';contactStatus.textContent=err.message||'Unable to send your message. Please try again or call us.'}
- finally{submit.disabled=false;submit.innerHTML='<span data-icon="mail"></span> Send Message';drawIcons(submit)}
 });
 const workGrid=document.querySelector('#work-grid'),videoCategory=document.getElementById('video-category');
 let videoFilter='all',videoData=[],videoError=false;
