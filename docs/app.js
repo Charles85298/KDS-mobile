@@ -132,29 +132,88 @@ function initTurnstile(){
 }
 let requestId=null;
 function newId(){if(crypto.randomUUID)return crypto.randomUUID();const v=crypto.getRandomValues(new Uint8Array(16));v[6]=(v[6]&15)|64;v[8]=(v[8]&63)|128;const x=Array.from(v,b=>b.toString(16).padStart(2,'0')).join('');return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20)}
+// Formspree accepts multipart files on eligible paid plans. D1 currently accepts text only.
+const attachmentInput=document.getElementById('booking-attachments');
+const attachmentField=document.getElementById('booking-attachments-field');
+const attachmentSummary=document.getElementById('attachment-summary');
+const clearAttachments=document.getElementById('clear-attachments');
+const MAX_ATTACHMENTS=5, MAX_ATTACHMENT_BYTES=10*1000*1000, MAX_ATTACHMENT_TOTAL=20*1000*1000;
+const supportedAttachmentExtension=/\.(jpe?g|png|webp|heic|heif|pdf)$/i;
+const supportedAttachmentMime=new Set(['image/jpeg','image/png','image/webp','image/heic','image/heif','image/heic-sequence','image/heif-sequence','application/pdf']);
+function attachmentsAvailable(){
+ return cfg.serviceRequestMode!=='d1'&&cfg.formspreeAttachmentsEnabled!==false;
+}
+function selectedAttachments(){
+ return attachmentsAvailable()&&attachmentInput&&!attachmentInput.disabled?Array.from(attachmentInput.files||[]):[];
+}
+function validateAttachments(files){
+ if(files.length>MAX_ATTACHMENTS)return 'Please choose no more than 5 attachments.';
+ let total=0;
+ for(const file of files){
+  if(!supportedAttachmentExtension.test(file.name)||(file.type&&!supportedAttachmentMime.has(file.type)))return 'Please attach JPG, PNG, WebP, HEIC/HEIF images or PDF documents only.';
+  if(file.size<=0)return 'One of the selected files is empty. Please remove it and try again.';
+  if(file.size>MAX_ATTACHMENT_BYTES)return 'Each attachment must be 10 MB or smaller.';
+  total+=file.size;
+ }
+ if(total>MAX_ATTACHMENT_TOTAL)return 'Attachments must be 20 MB or smaller in total.';
+ return '';
+}
+function refreshAttachmentSelection(){
+ if(!attachmentInput)return '';
+ const files=selectedAttachments(),error=validateAttachments(files);
+ attachmentInput.setCustomValidity(error);
+ if(attachmentSummary){
+  attachmentSummary.hidden=!files.length;
+  attachmentSummary.textContent=error||files.map(f=>f.name).join(', ');
+ }
+ if(clearAttachments)clearAttachments.hidden=!files.length;
+ return error;
+}
+function configureAttachments(){
+ if(!attachmentInput||!attachmentField)return;
+ const available=attachmentsAvailable();
+ attachmentField.hidden=!available;attachmentInput.disabled=!available;
+ if(!available){attachmentInput.value='';}
+ attachmentInput.addEventListener('change',refreshAttachmentSelection);
+ if(clearAttachments)clearAttachments.addEventListener('click',()=>{
+  attachmentInput.value='';refreshAttachmentSelection();attachmentInput.focus();
+ });
+ refreshAttachmentSelection();
+}
 async function sendFormspree(source,subject,type){
  const endpoint=String(cfg.formspreeEndpoint||'');
  if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint))throw new Error('Online forms are not configured yet. Please call or email us.');
  const payload=new FormData(source);
+ const files=selectedAttachments(),attachmentError=validateAttachments(files);
+ if(attachmentError)throw new Error(attachmentError);
+ // FormData may emit a zero-length File for an empty input. Never send it.
+ payload.delete('attachment');
+ for(const file of files)payload.append('attachment',file,file.name);
  payload.set('_gotcha',String(payload.get('website')||''));
  payload.delete('website');
  payload.set('_subject',subject);
  payload.set('inquiry_type',type);
- const response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:payload});
+ let response;
+ try{
+  response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:payload});
+ }catch{
+  throw new Error(files.length?'The upload could not be confirmed. Check your connection or contact us before retrying.':'Your submission could not be confirmed. Please try again or call 559-314-5844.');
+ }
  const data=await response.json().catch(()=>null);
  if(!response.ok||!data||data.ok!==true){
+  if(files.length)throw new Error('The attachment upload could not be confirmed. You can remove the files and retry, or contact us at '+(cfg.businessEmail||'kdsmobile23@gmail.com')+' for help.');
   throw new Error('Your submission could not be confirmed. Please try again or call 559-314-5844.');
  }
 }
 function bookingSuccess(reference){
  document.getElementById('request-reference-box').hidden=!reference;
  document.getElementById('request-reference').textContent=reference||'';
- form.reset();autoRepairNote='';form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;
+ form.reset();refreshAttachmentSelection();autoRepairNote='';form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;
  result.querySelector('button').focus();
 }
 form.addEventListener('submit',async e=>{
- e.preventDefault();if(!form.reportValidity())return;
- const f=Object.fromEntries(new FormData(form));
+ e.preventDefault();refreshAttachmentSelection();if(!form.reportValidity())return;
+ const f=Object.fromEntries(new FormData(form));delete f.attachment;
  if(f.contact_method==='email'&&!f.email){showStatus('Please enter your email address or select Phone / text.');return}
  const d1=cfg.serviceRequestMode==='d1';
  let token='';
@@ -164,7 +223,7 @@ form.addEventListener('submit',async e=>{
   if(!token){showStatus('Please complete the security check before submitting.');return}
  }
  const submit=document.getElementById('submit-request');if(submit.disabled)return;
- submit.disabled=true;submit.textContent='Submitting…';status.hidden=true;
+ submit.disabled=true;submit.textContent=selectedAttachments().length?'Uploading & submitting…':'Submitting…';status.hidden=true;
  try{
   if(d1){
    if(!requestId)requestId=newId();
@@ -204,4 +263,4 @@ document.querySelector('#video-dialog').addEventListener('close',()=>document.qu
 document.querySelectorAll('[data-video-filter]').forEach(b=>b.onclick=()=>{videoFilter=b.dataset.videoFilter;document.querySelectorAll('[data-video-filter]').forEach(c=>{c.classList.toggle('selected',c===b);c.setAttribute('aria-pressed',String(c===b))});renderVideos()});
 videoCategory.addEventListener('change',renderVideos);
 fetch(api('/api/videos'),{headers:{Accept:'application/json'}}).then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{if(!Array.isArray(data.videos))throw Error();videoData=data.videos;renderVideos()}).catch(()=>{videoError=true;renderVideos()});
-configureContact();drawIcons();
+configureContact();configureAttachments();drawIcons();

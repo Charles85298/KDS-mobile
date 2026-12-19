@@ -193,7 +193,7 @@
   <div class="dialog-header"><div><p class="dialog-kicker">WE COME TO YOU</p><h2 id="booking-title">Book a Service</h2></div><button class="close-btn" data-close aria-label="Close booking form"><span data-icon="x"></span></button></div>
   <div class="dialog-body">
     <p class="notice">Request an estimate or appointment. The mechanic will contact you to confirm availability, service details, and pricing.</p>
-    <form id="booking-form">
+    <form id="booking-form" method="post" enctype="multipart/form-data">
       <p>Tell us about your vehicle and the service you need.</p>
       <div class="form-grid">
         <label>Full name <input required name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label>
@@ -206,9 +206,17 @@
         <label>Preferred date (optional)<input type="date" name="date" id="preferred-date"></label>
         <label>Service location <select name="location" required><option value="Home">Home</option><option value="Workplace">Workplace</option><option value="Roadside">Roadside</option><option value="Other">Other</option></select></label>
         <label>City (optional) <input name="city" maxlength="100" autocomplete="address-level2" placeholder="Your city"></label><label>Preferred contact method <select name="contact_method" required><option value="phone">Phone / text</option><option value="email">Email</option></select></label><label class="full">Additional details <textarea name="notes" maxlength="2000" rows="3" placeholder="Tell us about the issue, warning lights, or any other details."></textarea></label>
+        <div class="full" id="booking-attachments-field">
+          <label for="booking-attachments">Attachments (optional)
+            <input type="file" id="booking-attachments" name="attachment" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" aria-describedby="attachment-help attachment-summary">
+          </label>
+          <p id="attachment-help" class="privacy-text">Add vehicle photos, dashboard warning lights, or PDF documents. Up to 5 files; 10 MB each and 20 MB total.</p>
+          <p id="attachment-summary" class="privacy-text" role="status" hidden></p>
+          <button type="button" id="clear-attachments" class="inline-link" hidden>Remove attachments</button>
+        </div>
       </div>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by KDS Mobile 23 about this service request.</label>
-      <p class="privacy-text">We use your contact and vehicle details to respond to your service request. Do not include payment information or passwords. This form does not confirm an appointment. <button type="button" class="inline-link" data-open="privacy">Privacy information</button></p>
+      <p class="privacy-text">We use your contact and vehicle details and any attachments to respond to your service request. Do not include payment information, passwords, or sensitive personal documents. This form does not confirm an appointment. <button type="button" class="inline-link" data-open="privacy">Privacy information</button></p>
       <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div id="turnstile-widget"></div>
       <p id="booking-status" class="form-status" role="alert" hidden></p>
@@ -228,7 +236,7 @@
   <div class="dialog-body"><p>KDS Mobile 23 is designed to provide on-site repairs at residential, business, and safe roadside locations.</p><div class="contact-item"><span data-icon="map"></span><div><strong>Service locations</strong><p><span data-business-area>Contact us with your ZIP code to confirm service availability.</span></p></div></div><p>Include your ZIP code when submitting a service request so availability can be checked.</p><button class="btn primary full-btn" data-open="book">Request Service</button></div>
 </dialog>
 <dialog id="video-dialog" class="dialog video-dialog" aria-labelledby="video-title"><div class="dialog-header"><h2 id="video-title">Repair Video</h2><button class="close-btn" data-close aria-label="Close video"><span data-icon="x"></span></button></div><div class="dialog-body"><div id="player-container"></div><p id="video-description"></p><a id="watch-youtube" target="_blank" rel="noopener" class="btn outline-red">Watch on YouTube</a></div></dialog>
-<dialog id="privacy-dialog" class="dialog" aria-labelledby="privacy-title"><div class="dialog-header"><h2 id="privacy-title">Privacy Information</h2><button class="close-btn" data-close aria-label="Close privacy information"><span data-icon="x"></span></button></div><div class="dialog-body"><p>When you submit a request, KDS Mobile 23 collects the contact details, vehicle details, ZIP code and repair information you provide to respond to your inquiry and coordinate service.</p><p>Authorized staff can access submitted information. Please do not provide payment card details, passwords or sensitive personal information. Contact the business to request correction or deletion of your request.</p><p>Service requests submitted using the online email form are processed through Formspree. If the secure request portal is enabled, service requests are processed through Cloudflare and protected by Turnstile. YouTube videos are provided through YouTube.</p><button class="btn primary full-btn" data-open="book">Return to Request</button></div></dialog>
+<dialog id="privacy-dialog" class="dialog" aria-labelledby="privacy-title"><div class="dialog-header"><h2 id="privacy-title">Privacy Information</h2><button class="close-btn" data-close aria-label="Close privacy information"><span data-icon="x"></span></button></div><div class="dialog-body"><p>When you submit a request, KDS Mobile 23 collects the contact details, vehicle details, ZIP code, repair information, and any files you choose to attach to respond to your inquiry and coordinate service.</p><p>Authorized staff can access submitted information. Please do not provide payment card details, passwords or sensitive personal information. Contact the business to request correction or deletion of your request.</p><p>Service requests submitted using the online email form are processed through Formspree. If the secure request portal is enabled, service requests are processed through Cloudflare and protected by Turnstile. YouTube videos are provided through YouTube.</p><button class="btn primary full-btn" data-open="book">Return to Request</button></div></dialog>
 <script src="config.js" defer></script><script src="catalog.js" defer></script><script src="app.js" defer></script><script src="gallery.js" defer></script>
 </body>
 </html>
