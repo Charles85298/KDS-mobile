@@ -1,0 +1,67 @@
+/* KDS Mobile 23: staff sign-in alongside the existing header contact button. */
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+.header-signin.btn {
+  min-height: 43px;
+  padding: 8px 13px;
+  font-size: 15px;
+  white-space: nowrap;
+  border-radius: 10px;
+  gap: 6px;
+}
+.header-signin.btn [data-icon] {
+  font-size: 16px;
+}
+
+/* Switch navigation to its existing menu pattern before the header gets crowded. */
+@media (min-width: 961px) and (max-width: 1320px) {
+  .header-inner { gap: 12px; }
+  .menu-toggle { display: inline-flex; order: 3; }
+  .header-actions { margin-left: auto; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: #14212c;
+    padding: 15px 4%;
+    gap: 0;
+    box-shadow: 0 10px 18px #0003;
+  }
+  .nav.open { display: flex; }
+  .nav-link { display: flex; width: 100%; text-align: left; border-bottom: 1px solid #ffffff14; padding: 14px 0; font-size: 16px; }
+  .nav-link.active:after, .nav-link:hover:after { display: none; }
+  .dropdown { position: static; width: 100%; box-shadow: none; background: #23323e; color: white; margin-bottom: 10px; }
+  .dropdown button { font-size: 15px; }
+  .dropdown button:hover { color: white; background: #ffffff17; }
+}
+
+@media (max-width: 960px) {
+  .header-actions { margin-left: auto; gap: 8px; }
+  .header-actions .header-phone { margin-left: 0; }
+  .site-header .menu-toggle { margin-left: 0; }
+  .header-signin.btn { font-size: 14px; }
+}
+
+@media (max-width: 670px) {
+  .site-header .header-inner { gap: 8px; padding-inline: 3.5%; }
+  .header-signin.btn { padding: 7px 10px; font-size: 13px; min-height: 40px; gap: 4px; }
+  .header-signin.btn [data-icon] { font-size: 14px; }
+  .site-header .menu-toggle { flex: 0 0 auto; }
+}
+
+@media (max-width: 390px) {
+  .site-header .brand { gap: 5px; }
+  .site-header .brand img { width: 42px; height: 40px; }
+  .site-header .brand-text strong { font-size: 18px; letter-spacing: -.7px; }
+  .site-header .brand-text small { font-size: 7px; letter-spacing: 1.5px; padding-left: 1px; }
+  .header-signin.btn { padding-inline: 8px; }
+  .header-signin.btn [data-icon] { display: none; }
+}
