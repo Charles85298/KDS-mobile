@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111d27">
+<meta name="description" content="KDS Mobile 23 — on-site automotive maintenance, brakes, electrical, diagnostics, roadside assistance and more.">
+<title>KDS Mobile 23 | On-Site Auto Repair</title>
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="#top" class="brand" aria-label="KDS Mobile 23 home"><img src="assets/logo-mark.png" alt=""><span class="brand-text"><strong>KDS Mobile <em>23</em></strong><small>ON-SITE AUTO REPAIR</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span data-icon="menu"></span></button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#top">Home</a>
+      <div class="service-nav"><button class="nav-link service-toggle" aria-expanded="false" aria-controls="services-menu">Services <span data-icon="chevron"></span></button><div id="services-menu" class="dropdown" hidden></div></div>
+      <a class="nav-link" href="#our-work">Our Work</a><a class="nav-link" href="#how-it-works">How It Works</a>
+      <a class="nav-link" href="#service-area">Service Area</a>
+      <a class="nav-link" href="#about">About</a>
+      <button class="nav-link" data-open="contact">Contact</button>
+    </nav>
+    <button class="btn phone header-phone" data-open="contact"><span data-icon="phone"></span> <span data-business-phone>Contact Us</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-photo"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow">WE COME TO YOU</p>
+      <h1 id="hero-title">Professional Auto Repair<br>at <em>Your Location</em></h1>
+      <p class="hero-description">A full-service mobile mechanic for maintenance, repairs, diagnostics, and more — at your home, work, or roadside.</p>
+      <div class="hero-benefits">
+        <div><span data-icon="pin"></span><strong>On-Site Service</strong><small>(Home, Work, or Roadside)</small></div>
+        <div><span data-icon="gear"></span><strong>Expert Repairs</strong><small>Most Makes &amp; Models</small></div>
+        <div><span data-icon="shield"></span><strong>Convenient &amp; Reliable</strong><small>Save Time &amp; Hassle</small></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" data-open="book"><span data-icon="calendar"></span> Book a Service Online</button>
+        <button class="btn phone" data-open="contact"><span data-icon="phone"></span> <span data-business-call>Contact Us</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="section-heading">
+    <h2 id="services-title">Our Mobile Auto Repair Services</h2>
+    <span class="red-line"></span>
+    <p>Quality auto repairs and maintenance, delivered to you.</p>
+  </div>
+  <div class="service-grid" id="service-grid"></div>
+  <div class="all-services"><button class="text-button" id="view-all">View complete service list <span data-icon="chevron"></span></button></div>
+</section>
+
+<section class="split" aria-label="About our service">
+  <div class="why" id="about">
+    <div class="brake-photo"></div>
+    <div class="why-content">
+      <h2>Why Choose Us?</h2>
+      <ul class="checks">
+        <li><span data-icon="check"></span> We come to you — at home, work, or roadside</li>
+        <li><span data-icon="check"></span> Convenient, professional mobile repairs</li>
+        <li><span data-icon="check"></span> Transparent, upfront estimates</li>
+        <li><span data-icon="check"></span> Quality parts and dependable service</li>
+        <li><span data-icon="check"></span> Service for most makes and models</li>
+      </ul>
+    </div>
+  </div>
+  <div class="how" id="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-icon"><span data-icon="calendar"></span></div><strong>1. Book</strong><p>Request service online<br>or contact us.</p></div>
+      <div class="step-divider" aria-hidden="true">›</div>
+      <div class="step"><div class="step-icon"><span data-icon="pin"></span></div><strong>2. We Come to You</strong><p>We'll meet you at<br>your location.</p></div>
+      <div class="step-divider" aria-hidden="true">›</div>
+      <div class="step"><div class="step-icon"><span data-icon="wrench"></span></div><strong>3. Get Back on the Road</strong><p>Professional service,<br>right where you are.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="our-work" aria-labelledby="work-title">
+  <div class="section-heading"><h2 id="work-title">Our Work</h2><span class="red-line"></span><p>See repair projects, maintenance tips and behind-the-scenes videos.</p></div>
+  <div class="work-toolbar"><div class="work-tabs" aria-label="Video type"><button type="button" data-video-filter="all" class="selected" aria-pressed="true">All Videos</button><button type="button" data-video-filter="video" aria-pressed="false">Repair Videos</button><button type="button" data-video-filter="short" aria-pressed="false">YouTube Shorts</button></div><label class="sr-only" for="video-category">Service category</label><select id="video-category"><option value="all">All Categories</option></select></div>
+  <div id="work-grid" class="work-grid" aria-live="polite"><div class="work-empty"><span data-icon="wrench"></span><h3>Repair videos coming soon</h3><p>Check back for the latest work from KDS Mobile 23.</p></div></div>
+  <div class="channel-row" hidden id="channel-row"><a class="btn outline-red" id="youtube-channel" target="_blank" rel="noopener">Visit Our YouTube Channel</a></div>
+</section>
+<section class="bottom-cta" id="service-area">
+  <div class="bottom-inner">
+    <div class="area cta-group">
+      <span class="large-icon" data-icon="map"></span>
+      <div><h2>Service Area</h2><p data-business-area>Mobile auto repairs at your home, workplace, or roadside. Ask about availability in your area.</p><button class="btn outline-red" data-open="area">View Service Area</button></div>
+    </div>
+    <div class="cta-group book-cta">
+      <span class="large-icon" data-icon="shield"></span>
+      <div><h2>Need a Reliable Mobile Mechanic?</h2><p>Request your service today and get professional auto repair without the trip to a shop.</p><button class="btn primary" data-open="book"><span data-icon="calendar"></span> Book a Service Online</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="#top" class="brand footer-brand" aria-label="KDS Mobile 23 home"><img src="assets/logo-mark.png" alt=""><span class="brand-text"><strong>KDS Mobile <em>23</em></strong><small>ON-SITE AUTO REPAIR</small></span></a>
+    <nav aria-label="Footer navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#our-work">Our Work</a><a href="#how-it-works">How It Works</a><a href="#service-area">Service Area</a><a href="#about">About</a><button data-open="contact">Contact</button></nav>
+    <div class="footer-contact"><button data-open="contact"><span data-icon="phone"></span> <span data-business-phone>Contact Us</span></button><button data-open="contact"><span data-icon="mail"></span> <span data-business-email>Contact Online</span></button><button data-open="area"><span data-icon="pin"></span> <span data-business-area-short>Service area information</span></button></div>
+  </div>
+  <div class="footer-note">© <span id="year"></span> KDS Mobile 23 · On-site auto repair</div>
+</footer>
+
+<dialog id="service-dialog" class="dialog service-dialog" aria-labelledby="detail-title">
+  <div class="dialog-header"><div><p class="dialog-kicker">MOBILE AUTO REPAIR SERVICES</p><h2 id="detail-title"></h2></div><button class="close-btn" data-close aria-label="Close service details"><span data-icon="x"></span></button></div>
+  <div id="detail-content" class="dialog-body"></div>
+</dialog>
+<dialog id="booking-dialog" class="dialog booking-dialog" aria-labelledby="booking-title">
+  <div class="dialog-header"><div><p class="dialog-kicker">WE COME TO YOU</p><h2 id="booking-title">Book a Service</h2></div><button class="close-btn" data-close aria-label="Close booking form"><span data-icon="x"></span></button></div>
+  <div class="dialog-body">
+    <p class="notice">Request an estimate or appointment. The mechanic will contact you to confirm availability, service details, and pricing.</p>
+    <form id="booking-form">
+      <p>Tell us about your vehicle and the service you need.</p>
+      <div class="form-grid">
+        <label>Full name <input required name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+        <label>Phone number <input required name="phone" maxlength="40" type="tel" autocomplete="tel" placeholder="(555) 000-0000"></label>
+        <label>Email (optional) <input name="email" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>ZIP code <input required name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" placeholder="85001"></label>
+        <label>Vehicle year <input required type="number" min="1900" max="2035" name="year" placeholder="2020"></label>
+        <label>Vehicle make &amp; model <input required name="vehicle" maxlength="120" placeholder="Toyota Camry"></label>
+        <label class="full">Requested service <select required name="service" id="booking-service"><option value="">Select a service</option></select></label>
+        <label>Preferred date (optional)<input type="date" name="date" id="preferred-date"></label>
+        <label>Service location <select name="location" required><option value="Home">Home</option><option value="Workplace">Workplace</option><option value="Roadside">Roadside</option><option value="Other">Other</option></select></label>
+        <label>City (optional) <input name="city" maxlength="100" autocomplete="address-level2" placeholder="Your city"></label><label>Preferred contact method <select name="contact_method" required><option value="phone">Phone / text</option><option value="email">Email</option></select></label><label class="full">Additional details <textarea name="notes" maxlength="2000" rows="3" placeholder="Tell us about the issue, warning lights, or any other details."></textarea></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by KDS Mobile 23 about this service request.</label>
+      <p class="privacy-text">We use your contact and vehicle details to respond to your service request. Do not include payment information or passwords. This form does not confirm an appointment. <button type="button" class="inline-link" data-open="privacy">Privacy information</button></p>
+      <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="turnstile-widget"></div>
+      <p id="booking-status" class="form-status" role="alert" hidden></p>
+      <button type="submit" id="submit-request" class="btn primary full-btn"><span data-icon="calendar"></span> Submit Service Request</button>
+    </form>
+    <div id="request-result" hidden class="success-panel">
+      <div class="success-icon"><span data-icon="check"></span></div><h3>Request received!</h3><p>Thanks for contacting KDS Mobile 23. We'll review your information and contact you to confirm the next steps.</p>
+      <div class="reference-number"><small>Request reference</small><strong id="request-reference"></strong></div>
+      <p class="privacy-text">Your appointment is not confirmed until the mechanic contacts you.</p>
+      <button class="btn primary full-btn" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="contact-dialog" class="dialog" aria-labelledby="contact-title">
+  <div class="dialog-header"><div><p class="dialog-kicker">KDS MOBILE 23</p><h2 id="contact-title">Contact Us</h2></div><button class="close-btn" data-close aria-label="Close contact information"><span data-icon="x"></span></button></div>
+  <div class="dialog-body"><p>Need a repair, diagnosis, or estimate? Tell us what you need and where your vehicle is located.</p><div class="contact-item"><span data-icon="phone"></span><div><strong>Phone</strong><p data-business-phone>Contact details coming soon</p></div></div><div class="contact-item"><span data-icon="mail"></span><div><strong>Email</strong><p data-business-email>Online service request</p></div></div><p class="notice">Use the service request form to describe your vehicle and the work you need.</p><button class="btn primary full-btn" data-open="book">Submit a Service Request</button></div>
+</dialog>
+<dialog id="area-dialog" class="dialog" aria-labelledby="area-title">
+  <div class="dialog-header"><div><p class="dialog-kicker">WE COME TO YOU</p><h2 id="area-title">Our Service Area</h2></div><button class="close-btn" data-close aria-label="Close service area"><span data-icon="x"></span></button></div>
+  <div class="dialog-body"><p>KDS Mobile 23 is designed to provide on-site repairs at residential, business, and safe roadside locations.</p><div class="contact-item"><span data-icon="map"></span><div><strong>Service locations</strong><p><span data-business-area>Contact us with your ZIP code to confirm service availability.</span></p></div></div><p>Include your ZIP code when submitting a service request so availability can be checked.</p><button class="btn primary full-btn" data-open="book">Request Service</button></div>
+</dialog>
+<dialog id="video-dialog" class="dialog video-dialog" aria-labelledby="video-title"><div class="dialog-header"><h2 id="video-title">Repair Video</h2><button class="close-btn" data-close aria-label="Close video"><span data-icon="x"></span></button></div><div class="dialog-body"><div id="player-container"></div><p id="video-description"></p><a id="watch-youtube" target="_blank" rel="noopener" class="btn outline-red">Watch on YouTube</a></div></dialog>
+<dialog id="privacy-dialog" class="dialog" aria-labelledby="privacy-title"><div class="dialog-header"><h2 id="privacy-title">Privacy Information</h2><button class="close-btn" data-close aria-label="Close privacy information"><span data-icon="x"></span></button></div><div class="dialog-body"><p>When you submit a request, KDS Mobile 23 collects the contact details, vehicle details, ZIP code and repair information you provide to respond to your inquiry and coordinate service.</p><p>Authorized staff can access submitted information. Please do not provide payment card details, passwords or sensitive personal information. Contact the business to request correction or deletion of your request.</p><p>YouTube videos are provided through YouTube; spam protection is provided by Cloudflare Turnstile.</p><button class="btn primary full-btn" data-open="book">Return to Request</button></div></dialog>
+<script src="config.js" defer></script><script src="catalog.js" defer></script><script src="app.js" defer></script>
+</body>
+</html>

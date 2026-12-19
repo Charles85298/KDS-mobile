@@ -1,0 +1,27 @@
+name = "kds-mobile-23"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/admin", "/admin/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kds-mobile-23"
+# Replace with the ID from your own Cloudflare D1 database.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Optional additional frontend origins for a separate GitHub/static deployment.
+# Use exact origins, comma-separated; no paths or wildcard.
+PUBLIC_ORIGINS = ""
+# Fill in the Cloudflare Access team URL and Audience tag from your Access app.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+# Comma-separated authorized staff email addresses; empty means admin routes fail closed.
+ADMIN_EMAILS = ""
+# TURNSTILE_SECRET must be set as a secret using wrangler secret put, never here.
