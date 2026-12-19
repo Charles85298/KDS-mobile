@@ -8,6 +8,7 @@
 <title>KDS Mobile 23 | On-Site Auto Repair</title>
 <link rel="icon" type="image/png" href="assets/logo-mark.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="contact.css">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -20,7 +21,7 @@
       <a class="nav-link" href="#our-work">Our Work</a><a class="nav-link" href="#how-it-works">How It Works</a>
       <a class="nav-link" href="#service-area">Service Area</a>
       <a class="nav-link" href="#about">About</a>
-      <button class="nav-link" data-open="contact">Contact</button>
+      <a class="nav-link" href="#contact">Contact</a>
     </nav>
     <button class="btn phone header-phone" data-open="contact"><span data-icon="phone"></span> <span data-business-phone>Contact Us</span></button>
   </div>
@@ -101,16 +102,55 @@
     </div>
   </div>
 </section>
+<section class="contact-section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+  <div class="section-heading">
+    <h2 id="contact-title">Contact Us</h2>
+    <span class="red-line"></span>
+    <p>Have a question or need an estimate? Get in touch with KDS Mobile 23.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h3>Let's get you back on the road.</h3>
+      <p>Call or email us, or send a message using the form.</p>
+      <div class="contact-item"><span data-icon="phone"></span><div><strong>Phone</strong><p><a data-business-phone href="tel:+15593145844">559-314-5844</a></p></div></div>
+      <div class="contact-item"><span data-icon="mail"></span><div><strong>Email</strong><p><a data-business-email href="mailto:kdsmobile23@gmail.com">kdsmobile23@gmail.com</a></p></div></div>
+      <p class="contact-book-copy">Ready to request a repair? Tell us about your vehicle and the service you need.</p>
+      <button class="btn primary full-btn" data-open="book"><span data-icon="calendar"></span> Book a Service Online</button>
+    </div>
+    <div class="contact-form-panel">
+      <h3>Send a Message</h3>
+    <form id="contact-form">
+      <div class="form-grid">
+        <label>Full name <input required name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+        <label>Email <input required name="email" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Phone number (optional) <input name="phone" maxlength="40" type="tel" autocomplete="tel" placeholder="(555) 000-0000"></label>
+        <label>Subject <input required name="subject" maxlength="150" placeholder="How can we help?"></label>
+        <label class="full">Message <textarea required name="message" maxlength="2000" rows="4" placeholder="Tell us what you need."></textarea></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by KDS Mobile 23 about my inquiry.</label>
+      <p class="privacy-text">Do not include payment information or passwords. Your message will be sent to KDS Mobile 23 through Formspree.</p>
+      <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p id="contact-status" class="form-status" role="alert" hidden></p>
+      <button type="submit" id="submit-contact" class="btn primary full-btn"><span data-icon="mail"></span> Send Message</button>
+    </form>
+    <div id="contact-result" hidden class="success-panel">
+      <div class="success-icon"><span data-icon="check"></span></div><h3>Message received!</h3><p>Thank you for contacting KDS Mobile 23. We'll get back to you as soon as we can.</p>
+      <button class="btn primary full-btn" type="button" id="send-another-message">Send Another Message</button>
+    </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
     <a href="#top" class="brand footer-brand" aria-label="KDS Mobile 23 home"><img src="assets/logo-mark.png" alt=""><span class="brand-text"><strong>KDS Mobile <em>23</em></strong><small>ON-SITE AUTO REPAIR</small></span></a>
-    <nav aria-label="Footer navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#our-work">Our Work</a><a href="#how-it-works">How It Works</a><a href="#service-area">Service Area</a><a href="#about">About</a><button data-open="contact">Contact</button></nav>
+    <nav aria-label="Footer navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#our-work">Our Work</a><a href="#how-it-works">How It Works</a><a href="#service-area">Service Area</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <div class="footer-contact"><button data-open="contact"><span data-icon="phone"></span> <span data-business-phone>Contact Us</span></button><button data-open="contact"><span data-icon="mail"></span> <span data-business-email>Contact Online</span></button><button data-open="area"><span data-icon="pin"></span> <span data-business-area-short>Service area information</span></button></div>
   </div>
   <div class="footer-note">© <span id="year"></span> KDS Mobile 23 · On-site auto repair</div>
 </footer>
+<a class="btn primary floating-contact" id="floating-contact" href="#contact"><span data-icon="mail"></span> Contact Us</a>
 
 <dialog id="service-dialog" class="dialog service-dialog" aria-labelledby="detail-title">
   <div class="dialog-header"><div><p class="dialog-kicker">MOBILE AUTO REPAIR SERVICES</p><h2 id="detail-title"></h2></div><button class="close-btn" data-close aria-label="Close service details"><span data-icon="x"></span></button></div>
@@ -149,34 +189,7 @@
     </div>
   </div>
 </dialog>
-<dialog id="contact-dialog" class="dialog" aria-labelledby="contact-title">
-  <div class="dialog-header"><div><p class="dialog-kicker">KDS MOBILE 23</p><h2 id="contact-title">Contact Us</h2></div><button class="close-btn" data-close aria-label="Close contact information"><span data-icon="x"></span></button></div>
-  <div class="dialog-body">
-    <p>Have a question or need an estimate? Send us a message and we'll get back to you.</p>
-    <div class="contact-item"><span data-icon="phone"></span><div><strong>Phone</strong><p><a data-business-phone href="tel:+15593145844">559-314-5844</a></p></div></div>
-    <div class="contact-item"><span data-icon="mail"></span><div><strong>Email</strong><p><a data-business-email href="mailto:kdsmobile23@gmail.com">kdsmobile23@gmail.com</a></p></div></div>
-    <form id="contact-form">
-      <div class="form-grid">
-        <label>Full name <input required name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label>
-        <label>Email <input required name="email" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com"></label>
-        <label>Phone number (optional) <input name="phone" maxlength="40" type="tel" autocomplete="tel" placeholder="(555) 000-0000"></label>
-        <label>Subject <input required name="subject" maxlength="150" placeholder="How can we help?"></label>
-        <label class="full">Message <textarea required name="message" maxlength="2000" rows="4" placeholder="Tell us what you need."></textarea></label>
-      </div>
-      <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by KDS Mobile 23 about my inquiry.</label>
-      <p class="privacy-text">Do not include payment information or passwords. Your message will be sent to KDS Mobile 23 through Formspree.</p>
-      <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p id="contact-status" class="form-status" role="alert" hidden></p>
-      <button type="submit" id="submit-contact" class="btn primary full-btn"><span data-icon="mail"></span> Send Message</button>
-    </form>
-    <div id="contact-result" hidden class="success-panel">
-      <div class="success-icon"><span data-icon="check"></span></div><h3>Message received!</h3><p>Thank you for contacting KDS Mobile 23. We'll get back to you as soon as we can.</p>
-      <button class="btn primary full-btn" data-close>Done</button>
-    </div>
-    <p class="notice">Need to request a repair? Use our service request form to tell us about your vehicle.</p>
-    <button class="btn primary full-btn" data-open="book"><span data-icon="calendar"></span> Submit a Service Request</button>
-  </div>
-</dialog>
+
 <dialog id="area-dialog" class="dialog" aria-labelledby="area-title">
   <div class="dialog-header"><div><p class="dialog-kicker">WE COME TO YOU</p><h2 id="area-title">Our Service Area</h2></div><button class="close-btn" data-close aria-label="Close service area"><span data-icon="x"></span></button></div>
   <div class="dialog-body"><p>KDS Mobile 23 is designed to provide on-site repairs at residential, business, and safe roadside locations.</p><div class="contact-item"><span data-icon="map"></span><div><strong>Service locations</strong><p><span data-business-area>Contact us with your ZIP code to confirm service availability.</span></p></div></div><p>Include your ZIP code when submitting a service request so availability can be checked.</p><button class="btn primary full-btn" data-open="book">Request Service</button></div>

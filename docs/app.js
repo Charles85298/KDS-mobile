@@ -63,7 +63,7 @@ function preselectRepair(repair,categoryId){
  }
 }
 const allMenu=document.createElement('button');allMenu.textContent='All services';allMenu.addEventListener('click',()=>{closeMenu();closeMobile();renderDetails(null)});menu.append(allMenu);
-const details=document.getElementById('service-dialog'),booking=document.getElementById('booking-dialog'),contact=document.getElementById('contact-dialog'),area=document.getElementById('area-dialog');
+const details=document.getElementById('service-dialog'),booking=document.getElementById('booking-dialog'),contact=document.getElementById('contact'),area=document.getElementById('area-dialog');
 let activeTrigger=null;
 function openDialog(dialog){
  const current=document.querySelector('dialog[open]');if(!current)activeTrigger=document.activeElement;
@@ -82,7 +82,23 @@ function renderDetails(cat){
 const form=document.getElementById('booking-form'),result=document.getElementById('request-result'),status=document.getElementById('booking-status');
 const contactForm=document.getElementById('contact-form'),contactResult=document.getElementById('contact-result'),contactStatus=document.getElementById('contact-status');
 function openBooking(repair,categoryId){if(repair)preselectRepair(repair,categoryId);form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);if(cfg.serviceRequestMode==='d1')initTurnstile();}
-function openContact(){contactForm.hidden=false;contactResult.hidden=true;contactStatus.hidden=true;contact.scrollTop=0;openDialog(contact);}
+function openContact(){
+ window.location.hash='contact';
+ contact.focus({preventScroll:true});
+ contact.scrollIntoView({block:'start'});
+}
+document.getElementById('send-another-message').addEventListener('click',()=>{
+ contactResult.hidden=true;contactForm.hidden=false;contactStatus.hidden=true;
+ contactForm.querySelector('input[name="name"]').focus();
+});
+const floatingContact=document.getElementById('floating-contact');
+if('IntersectionObserver' in window){
+ const contactObserver=new IntersectionObserver(entries=>{
+  // Do not cover form controls when the contact section is in view.
+  floatingContact.hidden=entries[0].isIntersecting;
+ },{threshold:0});
+ contactObserver.observe(contact);
+}
 document.addEventListener('click',e=>{
  const close=e.target.closest('[data-close]');if(close){closeDialog(close.closest('dialog'));return}
  const rep=e.target.closest('[data-repair]');if(rep){const [id,index]=rep.dataset.repair.split(':');const cat=categories.find(c=>c.id===id);openBooking(cat.items[Number(index)],cat.id);return}
@@ -174,7 +190,7 @@ contactForm.addEventListener('submit',async e=>{
  submit.disabled=true;submit.textContent='Sending…';contactStatus.hidden=true;
  try{
   await sendFormspree(contactForm,'KDS Mobile 23 — New Contact Message','Contact message');
-  contactForm.reset();contactForm.hidden=true;contactResult.hidden=false;contact.scrollTop=0;contactResult.querySelector('button').focus();
+  contactForm.reset();contactForm.hidden=true;contactResult.hidden=false;contactResult.querySelector('button').focus();
  }catch(err){contactStatus.hidden=false;contactStatus.dataset.kind='error';contactStatus.textContent=err.message||'Unable to send your message. Please try again or call us.'}
  finally{submit.disabled=false;submit.innerHTML='<span data-icon="mail"></span> Send Message';drawIcons(submit)}
 });
