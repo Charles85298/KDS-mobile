@@ -5,8 +5,12 @@ window.KDS_CONFIG = Object.freeze({
   apiBase: "",
   // Replace with your PUBLIC Cloudflare Turnstile site key before accepting live requests.
   turnstileSiteKey: "",
-  businessPhone: "",
-  businessEmail: "",
+  // Formspree delivers both types of inquiry to the verified recipient.
+  formspreeEndpoint: "https://formspree.io/f/mzegaoll",
+  // Switch to "d1" only after the Workers API and Turnstile are configured.
+  serviceRequestMode: "email",
+  businessPhone: "559-314-5844",
+  businessEmail: "kdsmobile23@gmail.com",
   serviceArea: "",
   youtubeChannel: ""
 });

@@ -40,12 +40,14 @@ function renderDetails(cat){
  drawIcons(content);content.scrollTop=0;details.scrollTop=0;openDialog(details)
 }
 const form=document.getElementById('booking-form'),result=document.getElementById('request-result'),status=document.getElementById('booking-status');
-function openBooking(repair){if(repair)select.value=repair;form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);initTurnstile();}
+const contactForm=document.getElementById('contact-form'),contactResult=document.getElementById('contact-result'),contactStatus=document.getElementById('contact-status');
+function openBooking(repair){if(repair)select.value=repair;form.hidden=false;result.hidden=true;status.textContent='';status.hidden=true;booking.scrollTop=0;openDialog(booking);if(cfg.serviceRequestMode==='d1')initTurnstile();}
+function openContact(){contactForm.hidden=false;contactResult.hidden=true;contactStatus.hidden=true;contact.scrollTop=0;openDialog(contact);}
 document.addEventListener('click',e=>{
  const close=e.target.closest('[data-close]');if(close){closeDialog(close.closest('dialog'));return}
  const rep=e.target.closest('[data-repair]');if(rep){const [id,index]=rep.dataset.repair.split(':');const cat=categories.find(c=>c.id===id);openBooking(cat.items[Number(index)]);return}
  const cat=e.target.closest('[data-book-category]');if(cat){openBooking(categories.find(c=>c.id===cat.dataset.bookCategory).items[0]);return}
- const opener=e.target.closest('[data-open]');if(opener){closeMenu();closeMobile();if(opener.dataset.open==='book')openBooking();if(opener.dataset.open==='contact')openDialog(contact);if(opener.dataset.open==='area')openDialog(area);if(opener.dataset.open==='privacy')openDialog(document.getElementById('privacy-dialog'))}
+ const opener=e.target.closest('[data-open]');if(opener){closeMenu();closeMobile();if(opener.dataset.open==='book')openBooking();if(opener.dataset.open==='contact')openContact();if(opener.dataset.open==='area')openDialog(area);if(opener.dataset.open==='privacy')openDialog(document.getElementById('privacy-dialog'))}
 });
 for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeDialog(dialog)}});dialog.addEventListener('cancel',e=>{e.preventDefault();closeDialog(dialog)})}
 document.querySelector('#view-all').addEventListener('click',()=>renderDetails(null));
@@ -64,8 +66,8 @@ const base=String(cfg.apiBase||'').replace(/\/+$/,'');
 const api=(path)=>base+path;
 function showStatus(message,kind='error'){status.hidden=false;status.textContent=message;status.dataset.kind=kind;}
 function configureContact(){
- if(cfg.businessPhone){document.querySelectorAll('[data-business-phone]').forEach(el=>el.textContent=cfg.businessPhone);document.querySelectorAll('[data-business-call]').forEach(el=>el.textContent='Call '+cfg.businessPhone);document.querySelectorAll('.header-phone, .hero-actions .phone').forEach(el=>{el.removeAttribute('data-open');el.addEventListener('click',()=>{window.location.href='tel:'+cfg.businessPhone.replace(/[^+0-9]/g,'')})})}
- if(cfg.businessEmail)document.querySelectorAll('[data-business-email]').forEach(el=>el.textContent=cfg.businessEmail);
+ if(cfg.businessPhone){document.querySelectorAll('[data-business-phone]').forEach(el=>{el.textContent=cfg.businessPhone;if(el.tagName==='A')el.href='tel:'+cfg.businessPhone.replace(/[^+0-9]/g,'')});document.querySelectorAll('[data-business-call]').forEach(el=>el.textContent='Call '+cfg.businessPhone);document.querySelectorAll('.header-phone, .hero-actions .phone').forEach(el=>{el.removeAttribute('data-open');el.addEventListener('click',()=>{window.location.href='tel:'+cfg.businessPhone.replace(/[^+0-9]/g,'')})})}
+ if(cfg.businessEmail)document.querySelectorAll('[data-business-email]').forEach(el=>{el.textContent=cfg.businessEmail;if(el.tagName==='A')el.href='mailto:'+cfg.businessEmail});
  if(cfg.serviceArea){document.querySelectorAll('[data-business-area], [data-business-area-short]').forEach(el=>el.textContent=cfg.serviceArea)}
  if(cfg.youtubeChannel){try{const u=new URL(cfg.youtubeChannel);if(['www.youtube.com','youtube.com','m.youtube.com'].includes(u.hostname)&&u.protocol==='https:'){document.getElementById('youtube-channel').href=u.href;document.getElementById('channel-row').hidden=false}}catch{}}
 }
@@ -79,24 +81,62 @@ function initTurnstile(){
 }
 let requestId=null;
 function newId(){if(crypto.randomUUID)return crypto.randomUUID();const v=crypto.getRandomValues(new Uint8Array(16));v[6]=(v[6]&15)|64;v[8]=(v[8]&63)|128;const x=Array.from(v,b=>b.toString(16).padStart(2,'0')).join('');return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20)}
+async function sendFormspree(source,subject,type){
+ const endpoint=String(cfg.formspreeEndpoint||'');
+ if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint))throw new Error('Online forms are not configured yet. Please call or email us.');
+ const payload=new FormData(source);
+ payload.set('_gotcha',String(payload.get('website')||''));
+ payload.delete('website');
+ payload.set('_subject',subject);
+ payload.set('inquiry_type',type);
+ const response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:payload});
+ const data=await response.json().catch(()=>null);
+ if(!response.ok||!data||data.ok!==true){
+  throw new Error('Your submission could not be confirmed. Please try again or call 559-314-5844.');
+ }
+}
+function bookingSuccess(reference){
+ document.getElementById('request-reference-box').hidden=!reference;
+ document.getElementById('request-reference').textContent=reference||'';
+ form.reset();form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;
+ result.querySelector('button').focus();
+}
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(!form.reportValidity())return;
- if(!cfg.turnstileSiteKey){showStatus('This template has not yet been connected to its secure request service. Please use the site after setup is complete.');return}
  const f=Object.fromEntries(new FormData(form));
  if(f.contact_method==='email'&&!f.email){showStatus('Please enter your email address or select Phone / text.');return}
- const token=turnstileWidget!==null?window.turnstile.getResponse(turnstileWidget):'';
- if(!token){showStatus('Please complete the security check before submitting.');return}
+ const d1=cfg.serviceRequestMode==='d1';
+ let token='';
+ if(d1){
+  if(!cfg.turnstileSiteKey){showStatus('The secure request service is not configured yet. Please call or email us.');return}
+  token=turnstileWidget!==null?window.turnstile.getResponse(turnstileWidget):'';
+  if(!token){showStatus('Please complete the security check before submitting.');return}
+ }
  const submit=document.getElementById('submit-request');if(submit.disabled)return;
  submit.disabled=true;submit.textContent='Submitting…';status.hidden=true;
- if(!requestId)requestId=newId();
  try{
- const res=await fetch(api('/api/requests'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,request_id:requestId,turnstile_token:token})});
- const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Unable to submit the request. Please try again.');
- if(!data.reference)throw new Error('The server did not confirm your request. Please try again.');
- document.getElementById('request-reference').textContent=data.reference;
- form.reset();form.hidden=true;result.hidden=false;booking.scrollTop=0;requestId=null;result.querySelector('button').focus();
+  if(d1){
+   if(!requestId)requestId=newId();
+   const res=await fetch(api('/api/requests'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,request_id:requestId,turnstile_token:token})});
+   const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Unable to submit the request. Please try again.');
+   if(!data.reference)throw new Error('The server did not confirm your request. Please try again.');
+   bookingSuccess(data.reference);
+  }else{
+   await sendFormspree(form,'KDS Mobile 23 — New Service Request','Service request');
+   bookingSuccess('');
+  }
  }catch(err){showStatus(err.message||'Unable to submit the request. Your details have been retained.')}
- finally{submit.disabled=false;submit.innerHTML='<span data-icon="calendar"></span> Submit Service Request';drawIcons(submit);if(turnstileWidget!==null)window.turnstile.reset(turnstileWidget)}
+ finally{submit.disabled=false;submit.innerHTML='<span data-icon="calendar"></span> Submit Service Request';drawIcons(submit);if(d1&&turnstileWidget!==null)window.turnstile.reset(turnstileWidget)}
+});
+contactForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(!contactForm.reportValidity())return;
+ const submit=document.getElementById('submit-contact');if(submit.disabled)return;
+ submit.disabled=true;submit.textContent='Sending…';contactStatus.hidden=true;
+ try{
+  await sendFormspree(contactForm,'KDS Mobile 23 — New Contact Message','Contact message');
+  contactForm.reset();contactForm.hidden=true;contactResult.hidden=false;contact.scrollTop=0;contactResult.querySelector('button').focus();
+ }catch(err){contactStatus.hidden=false;contactStatus.dataset.kind='error';contactStatus.textContent=err.message||'Unable to send your message. Please try again or call us.'}
+ finally{submit.disabled=false;submit.innerHTML='<span data-icon="mail"></span> Send Message';drawIcons(submit)}
 });
 const workGrid=document.querySelector('#work-grid'),videoCategory=document.getElementById('video-category');
 let videoFilter='all',videoData=[],videoError=false;
