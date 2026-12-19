@@ -80,3 +80,15 @@
 @media (prefers-reduced-motion: reduce) {
   .btn, .work-tabs button, .service-card { transition: none; }
 }
+
+
+/* Color-match service icons to KDS navy blue (#173E76).
+   Brightness(0) normalizes both red and black PNG silhouettes while preserving transparency. */
+:root {
+  --service-icon-filter: brightness(0) invert(17.9718%) sepia(100%) saturate(657.1352%) hue-rotate(183.9753deg);
+}
+.service-card img,
+.detail-lead img,
+.category-group h3 img {
+  filter: var(--service-icon-filter);
+}
