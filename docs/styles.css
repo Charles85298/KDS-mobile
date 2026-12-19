@@ -7,3 +7,66 @@
 /* KDS Mobile 23 additions */
 .brand-text strong{font-size:clamp(25px,2.35vw,35px);letter-spacing:-1.2px}.brand-text small{letter-spacing:3px;font-size:10px}.footer-brand .brand-text strong{font-size:26px}.footer-brand .brand-text small{font-size:9px}.header-inner{gap:18px}.nav{gap:clamp(12px,1.45vw,23px)}.work-section{padding:44px 4% 42px;background:#f7f9fa;border-top:1px solid #e1e5e8}.work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto 18px}.work-tabs{display:flex;gap:8px;flex-wrap:wrap}.work-tabs button{border:1px solid #d2d8de;background:white;padding:9px 16px;border-radius:6px;font-weight:700;color:#43515a}.work-tabs button.selected{background:#d72229;color:#fff;border-color:#d72229}.work-toolbar select{border:1px solid #d2d8de;background:#fff;padding:10px;border-radius:6px;color:#29343f;max-width:240px}.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto}.work-empty{grid-column:1/-1;background:white;border:1px solid #dde3e8;border-radius:10px;padding:32px;text-align:center;color:#45535f}.work-empty>span{font-size:32px;color:#d52229}.work-empty h3{font-size:21px;margin:9px 0 4px;color:#17242e}.work-empty p{margin:0}.work-card{padding:0;overflow:hidden;background:white;border:1px solid #dce1e6;border-radius:9px;text-align:left;color:#18232d;box-shadow:0 2px 8px #0001}.work-card:hover{border-color:#d72229;box-shadow:0 5px 14px #0002}.work-thumb{position:relative;aspect-ratio:16/9;background:#19232c;overflow:hidden}.work-thumb img{width:100%;height:100%;object-fit:cover;display:block}.short-card .work-thumb img{object-fit:contain}.play-mark{position:absolute;inset:auto 12px 12px auto;background:#d92228;color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:18px}.work-card-content{padding:15px 16px 17px}.video-type{font-size:12px;font-weight:800;letter-spacing:1px;color:#b81920}.work-card h3{font-size:18px;margin:5px 0 8px}.work-card p{font-size:14px;margin:0;color:#52606c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.channel-row{text-align:center;margin:20px auto 0}.video-dialog{width:min(940px,calc(100% - 24px))}.horizontal-player{aspect-ratio:16/9}.vertical-player{aspect-ratio:9/16;max-width:360px;margin:auto}.horizontal-player iframe,.vertical-player iframe{border:0;width:100%;height:100%;display:block;background:#111}.video-dialog #video-description{margin-top:15px}.consent{display:flex;gap:9px;align-items:flex-start;margin:18px 0 8px;font-size:14px;line-height:1.4}.consent input{margin:3px 0 0;accent-color:#d92228;width:18px;height:18px;flex-shrink:0}.privacy-text{font-size:14px;color:#52606b;margin:9px 0}.inline-link{border:0;background:none;color:#bd1a21;text-decoration:underline;font-size:inherit;padding:0}.hp-field,.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.form-status{padding:12px;background:#fff1f1;color:#942124;border-left:3px solid #c52229;border-radius:4px;font-size:14px;margin:12px 0}.form-status[data-kind=success]{background:#edf7ef;color:#28683d;border-left-color:#2c8a4b}#turnstile-widget{margin:14px 0;max-width:100%;overflow:hidden}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.success-panel{text-align:center;padding:10px 4px}.success-icon{width:56px;height:56px;border-radius:50%;margin:0 auto 17px;display:grid;place-items:center;background:#e5f4e9;color:#2d8d4d;font-size:30px}.success-panel h3{font-size:24px}.reference-number{background:#f3f5f7;border:1px solid #dce1e6;padding:16px;border-radius:8px;margin:20px auto;display:flex;flex-direction:column;gap:4px}.reference-number strong{font-size:22px;letter-spacing:1px}.reference-number small{font-weight:bold;color:#4f5b65}
 @media(max-width:1180px){.brand-text strong{font-size:26px}.brand-text small{font-size:9px;letter-spacing:2px}.nav{gap:11px}}@media(max-width:960px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:670px){.brand-text strong{font-size:22px}.brand-text small{font-size:8px;letter-spacing:2px}.footer-brand .brand-text strong{font-size:23px}.work-section{padding:28px 4%}.work-toolbar{align-items:stretch;flex-direction:column}.work-tabs{gap:5px}.work-tabs button{font-size:13px;padding:9px 11px;flex:1}.work-toolbar select{max-width:100%}.work-grid{grid-template-columns:1fr}.work-empty{padding:25px 15px}}
+
+
+/* KDS Mobile 23 — polished chrome action buttons */
+:root {
+  --chrome-face: linear-gradient(180deg,
+    #ffffff 0%, #e9edf1 18%, #c8cfd5 47%, #9da9b3 50%,
+    #b9c3cb 66%, #f3f6f8 100%);
+  --chrome-hover: linear-gradient(180deg,
+    #ffffff 0%, #f0f3f6 20%, #d4dae0 47%, #a6b2bd 50%,
+    #c7d0d7 68%, #ffffff 100%);
+  --chrome-blue: linear-gradient(180deg,
+    #f8fcff 0%, #e3edf7 20%, #c4d4e3 47%, #91a8be 50%,
+    #b1c7da 67%, #e9f3fc 100%);
+  --chrome-edge: #74818c;
+  --chrome-ink: #14212c;
+}
+.btn.primary, .btn.phone, .btn.outline-red,
+.work-tabs button {
+  background: var(--chrome-face);
+  color: var(--chrome-ink);
+  border: 1.5px solid var(--chrome-edge);
+  box-shadow: inset 0 1px 0 #ffffff,
+              inset 0 -1px 0 #ffffffb3,
+              0 2px 5px #0c182b38;
+  text-shadow: 0 1px 0 #ffffff99;
+  transition: background .16s ease, border-color .16s ease,
+              box-shadow .16s ease, transform .16s ease;
+}
+.btn.primary:hover, .btn.phone:hover, .btn.outline-red:hover,
+.work-tabs button:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-ink);
+  border-color: #526470;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #ffffffb3,
+              0 3px 8px #0c182b40;
+}
+.btn.primary:active, .btn.phone:active, .btn.outline-red:active,
+.work-tabs button:active, .work-tabs button.selected,
+.work-tabs button[aria-pressed="true"] {
+  background: var(--chrome-blue);
+  color: #12283b;
+  border-color: #7a99b2;
+  box-shadow: inset 0 2px 5px #263e5830, inset 0 -1px 0 #fff;
+  transform: translateY(1px);
+}
+.btn.primary:focus-visible, .btn.phone:focus-visible,
+.btn.outline-red:focus-visible, .work-tabs button:focus-visible {
+  outline: 3px solid #a0bbd2;
+  outline-offset: 3px;
+}
+.service-card:active {
+  background: linear-gradient(145deg, #f8fbfe, #e4edf5);
+  border-color: #9eb5ca;
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .work-tabs button, .service-card { transition: none; }
+}
