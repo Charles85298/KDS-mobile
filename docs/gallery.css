@@ -1,0 +1,138 @@
+/* Real KDS Mobile 23 hero and repair photo carousel. Load after existing styles. */
+.hero-photo {
+  background-image: url('assets/kds-mechanic-hero.webp');
+  background-position: center 18%;
+  background-size: cover;
+}
+@media (min-width: 671px) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, transparent 0%, #000 16%);
+  }
+}
+@media (max-width: 670px) {
+  .hero-photo { background-position: center 25%; }
+}
+.repair-gallery {
+  max-width: 1200px;
+  margin: 26px auto 38px;
+}
+.repair-gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.repair-gallery-header h3, .work-video-heading {
+  color: #17242e;
+  font-size: 23px;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 800;
+}
+.repair-gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.repair-gallery-controls .btn {
+  min-height: 40px;
+  padding: 7px 13px;
+}
+.repair-gallery-controls .gallery-arrow {
+  width: 42px;
+  padding: 0;
+  font-size: 29px;
+  line-height: 1;
+}
+.repair-gallery-controls .gallery-play {
+  font-size: 14px;
+  min-width: 72px;
+}
+.repair-carousel-track {
+  --gallery-gap: 15px;
+  display: flex;
+  gap: var(--gallery-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #91a7ba #e1e5e8;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 7px;
+}
+.repair-carousel-track:focus-visible {
+  outline: 3px solid #91aac8;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.repair-slide {
+  flex: 0 0 calc((100% - 2 * var(--gallery-gap)) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px #111b2412;
+}
+.repair-image-link {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #111b24;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.repair-image-link:focus-visible {
+  outline: 3px solid #739dca;
+  outline-offset: -4px;
+}
+.repair-image-link img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+}
+.repair-slide figcaption {
+  padding: 12px 14px;
+  line-height: 1.25;
+  color: #182d49;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+.gallery-count {
+  margin: 8px 0 0;
+  color: #475667;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.work-video-heading {
+  max-width: 1200px;
+  margin: 0 auto 13px;
+  padding-top: 15px;
+  border-top: 1px solid #dce1e6;
+}
+@media (max-width: 960px) {
+  .repair-slide { flex-basis: calc((100% - var(--gallery-gap)) / 2); }
+}
+@media (max-width: 620px) {
+  .repair-gallery { margin: 20px auto 28px; }
+  .repair-carousel-track { --gallery-gap: 12px; }
+  .repair-slide { flex-basis: 100%; }
+  .repair-image-link { aspect-ratio: 4 / 4; }
+  .repair-gallery-header h3, .work-video-heading { font-size: 20px; }
+  .repair-gallery-controls .btn { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repair-carousel-track { scroll-behavior: auto; }
+}

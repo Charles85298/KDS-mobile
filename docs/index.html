@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="assets/logo-mark.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="contact.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -86,6 +87,56 @@
 
 <section class="work-section" id="our-work" aria-labelledby="work-title">
   <div class="section-heading"><h2 id="work-title">Our Work</h2><span class="red-line"></span><p>See repair projects, maintenance tips and behind-the-scenes videos.</p></div>
+  <section class="repair-gallery" id="repair-gallery" aria-labelledby="repair-gallery-title" aria-roledescription="carousel">
+    <div class="repair-gallery-header">
+      <h3 id="repair-gallery-title">Repair Photos</h3>
+      <div class="repair-gallery-controls" data-gallery-controls hidden>
+        <button class="btn primary gallery-arrow" type="button" id="gallery-prev" aria-label="Previous repair photo"><span aria-hidden="true">‹</span></button>
+        <button class="btn primary gallery-play" type="button" id="gallery-play" aria-label="Pause automatic slideshow">Pause</button>
+        <button class="btn primary gallery-arrow" type="button" id="gallery-next" aria-label="Next repair photo"><span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <div class="repair-carousel-track" id="repair-carousel-track" tabindex="0" aria-label="Repair photos. Swipe, scroll or use the left and right arrow keys.">
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/ford-vehicle.webp" target="_blank" rel="noopener" aria-label="View full-size photo: Vehicle maintenance">
+            <img src="assets/repairs/ford-vehicle.webp" alt="Ford vehicle in a workshop with its hood open and service supplies nearby" width="2048" height="1536" loading="eager" decoding="async">
+          </a>
+          <figcaption>Vehicle maintenance</figcaption>
+        </figure>
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/honda-ac-gauges.webp" target="_blank" rel="noopener" aria-label="View full-size photo: A/C service setup">
+            <img src="assets/repairs/honda-ac-gauges.webp" alt="Honda with A/C manifold gauges and a vacuum pump connected under the hood" width="1536" height="2048" loading="eager" decoding="async">
+          </a>
+          <figcaption>A/C service setup</figcaption>
+        </figure>
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/engine-bay.webp" target="_blank" rel="noopener" aria-label="View full-size photo: Under-hood repair">
+            <img src="assets/repairs/engine-bay.webp" alt="Open engine bay with the alternator, belts and other components visible" width="1536" height="2048" loading="eager" decoding="async">
+          </a>
+          <figcaption>Under-hood repair</figcaption>
+        </figure>
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/engine-components.webp" target="_blank" rel="noopener" aria-label="View full-size photo: Engine components">
+            <img src="assets/repairs/engine-components.webp" alt="Close-up of a vehicle engine component and pulley" width="1536" height="2048" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Engine components</figcaption>
+        </figure>
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/front-wheel.webp" target="_blank" rel="noopener" aria-label="View full-size photo: On-site vehicle service">
+            <img src="assets/repairs/front-wheel.webp" alt="Vehicle front wheel area with tools laid out nearby" width="1536" height="2048" loading="lazy" decoding="async">
+          </a>
+          <figcaption>On-site vehicle service</figcaption>
+        </figure>
+        <figure class="repair-slide">
+          <a class="repair-image-link" href="assets/repairs/honda-ac-service.webp" target="_blank" rel="noopener" aria-label="View full-size photo: A/C service in progress">
+            <img src="assets/repairs/honda-ac-service.webp" alt="Front view of a Honda with its hood open and A/C service equipment" width="1536" height="2048" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A/C service in progress</figcaption>
+        </figure>
+    </div>
+    <p class="gallery-count" id="gallery-count" aria-live="off" hidden></p>
+  </section>
+  <h3 class="work-video-heading">Repair Videos &amp; Shorts</h3>
   <div class="work-toolbar"><div class="work-tabs" aria-label="Video type"><button type="button" data-video-filter="all" class="selected" aria-pressed="true">All Videos</button><button type="button" data-video-filter="video" aria-pressed="false">Repair Videos</button><button type="button" data-video-filter="short" aria-pressed="false">YouTube Shorts</button></div><label class="sr-only" for="video-category">Service category</label><select id="video-category"><option value="all">All Categories</option></select></div>
   <div id="work-grid" class="work-grid" aria-live="polite"><div class="work-empty"><span data-icon="wrench"></span><h3>Repair videos coming soon</h3><p>Check back for the latest work from KDS Mobile 23.</p></div></div>
   <div class="channel-row" hidden id="channel-row"><a class="btn outline-red" id="youtube-channel" target="_blank" rel="noopener">Visit Our YouTube Channel</a></div>
@@ -178,6 +229,6 @@
 </dialog>
 <dialog id="video-dialog" class="dialog video-dialog" aria-labelledby="video-title"><div class="dialog-header"><h2 id="video-title">Repair Video</h2><button class="close-btn" data-close aria-label="Close video"><span data-icon="x"></span></button></div><div class="dialog-body"><div id="player-container"></div><p id="video-description"></p><a id="watch-youtube" target="_blank" rel="noopener" class="btn outline-red">Watch on YouTube</a></div></dialog>
 <dialog id="privacy-dialog" class="dialog" aria-labelledby="privacy-title"><div class="dialog-header"><h2 id="privacy-title">Privacy Information</h2><button class="close-btn" data-close aria-label="Close privacy information"><span data-icon="x"></span></button></div><div class="dialog-body"><p>When you submit a request, KDS Mobile 23 collects the contact details, vehicle details, ZIP code and repair information you provide to respond to your inquiry and coordinate service.</p><p>Authorized staff can access submitted information. Please do not provide payment card details, passwords or sensitive personal information. Contact the business to request correction or deletion of your request.</p><p>Service requests submitted using the online email form are processed through Formspree. If the secure request portal is enabled, service requests are processed through Cloudflare and protected by Turnstile. YouTube videos are provided through YouTube.</p><button class="btn primary full-btn" data-open="book">Return to Request</button></div></dialog>
-<script src="config.js" defer></script><script src="catalog.js" defer></script><script src="app.js" defer></script>
+<script src="config.js" defer></script><script src="catalog.js" defer></script><script src="app.js" defer></script><script src="gallery.js" defer></script>
 </body>
 </html>
